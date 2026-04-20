@@ -1,0 +1,13 @@
+stages:
+  - test
+
+run-temperature-task:
+  stage: test
+  image: golang:1.22
+  script:
+    - go mod tidy
+    - go vet ./...
+    - go build ./...
+    - go run main.go
+  tags:
+    - docker
